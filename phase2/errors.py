@@ -9,5 +9,10 @@ except TypeError:
     print("passing the type error")
 except ZeroDivisionError: 
     print("Not divisible by 0")
+    raise ValueError("Value error")
 finally: 
     print("Program ends here with some important logic")
+
+'''
+try except and else ,else executed when no error occured
+'''

@@ -67,6 +67,8 @@ Learn Python fast as your second language, and the math deep learning actually u
 - **June, fine-tuning:** supervised fine-tuning, LoRA and QLoRA, preference tuning (DPO). Tools: Hugging Face transformers, PEFT, TRL. Learn when to fine-tune vs prompt vs retrieve.
 - **June, inference:** the KV cache, quantization (int8/4-bit), batching, speculative decoding, serving with vLLM. Measure tokens per second and cost.
 - **July, RAG done properly:** embeddings, chunking, pgvector (you know Postgres), hybrid search, rerankers, query rewriting.
+- **July, a dedicated vector database:** run the same RAG index on Qdrant as well as pgvector, and compare them. Learn HNSW indexes and the recall vs speed tradeoff, filtering on metadata, and when a separate vector database is worth it over Postgres. Job postings often name Qdrant, Pinecone, Weaviate or Milvus; knowing one well covers the rest.
+- **July, Redis for LLM apps:** response caching and semantic caching (reusing an answer when a new prompt is close enough to an old one), rate limiting, and storing session or conversation memory. Agents in Phase 5 reuse this for memory.
 - **July, evals:** golden test sets, retrieval metrics, LLM-as-judge and its failure modes. Hamel Husain's writing on evals is a good source.
 - **July, online experiments (1 to 2 weeks):** A/B testing basics, statistical significance and power, guardrail metrics. Offline evals tell you a change is better; an A/B test tells you users noticed. Job postings ask for this.
 - **Book alongside:** Chip Huyen's *AI Engineering* (O'Reilly).
@@ -119,7 +121,7 @@ Seven projects, from the bottom of the stack to the top. Together they show you 
 | 2. micrograd + PyTorch model | 2 | You understand backprop and training | Training curves and eval in the README |
 | 3. Your own small GPT | 3 | You understand transformers | Trained on a dataset you chose, generates text, write-up explains each part |
 | 4. Fine-tuned open model | 4 | You can adapt and serve models | LoRA model beats a prompted baseline on your eval, served with vLLM |
-| 5. RAG with evals | 4 | Retrieval and measurement | Eval report with numbers, before/after one improvement |
+| 5. RAG with evals | 4 | Retrieval and measurement | Eval report with numbers, before/after one improvement, pgvector vs Qdrant compared on recall and latency, Redis semantic cache with its hit rate |
 | 6. Production agent (capstone) | 5 | You can ship AI to production | On AWS, uses your fine-tuned model plus an API model, tracing, cost per request tracked, a design doc |
 | 7. Data pipeline for AI | 7 | You can feed AI systems real data | Airflow pipeline on AWS ingests raw data, cleans it, stores Parquet on S3, and keeps the RAG index from Project 5 fresh |
 
@@ -136,6 +138,7 @@ Applications start in August 2027. The aim is an offer by November.
   - DSA at medium level (keep the TUF+ sheet going, lighter than before)
   - AI and ML system design: design a RAG system, an agent, an eval pipeline, a fine-tuning pipeline, an LLM serving setup
   - Take-home practice: build a small LLM feature in 4 to 6 hours
+  - Database internals for system design (a short refresher, since you use Postgres daily): how indexes work (B-trees vs HNSW), transactions and isolation levels, SQL vs NoSQL choices, replication and sharding basics, and caching with Redis
   - Deep-dive questions: explain attention, the KV cache, LoRA, quantization, and why a model hallucinates. Plus tradeoffs: RAG vs fine-tuning, cost vs quality, latency
 - **Target companies (from Bengaluru postings, Nov 2026; re-check careers pages in Aug 2027):**
   - *Stretch:* Sarvam AI (Agent Engineer), Elastic (Agentic AI Engineer)
